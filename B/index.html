@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search with Suggestions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>Search with Suggestions ✨</h2>
+      <p class="subtitle">
+        Type a word and select a suggestion to see the highlight animation.
+      </p>
+
+      <div class="search-container">
+        <div class="search-box">
+          <input
+            type="text"
+            class="search-input"
+            id="searchInput"
+            placeholder="Type 'lorem' or 'vitae'..."
+            autocomplete="off"
+          />
+          <button id="searchButton">Search</button>
+        </div>
+        <div id="suggestionsBox" class="suggestions-box"></div>
+      </div>
+
+      <div class="results" id="results">
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae
+          felis in odio fermentum egestas.
+        </p>
+        <p>
+          Aliquam erat volutpat. Curabitur suscipit mauris in leo euismod, in
+          eleifend urna tristique. The word 'lorem' appears multiple times.
+        </p>
+        <p>Sed at nisl sit amet velit blandit tempor a vitae lorem.</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

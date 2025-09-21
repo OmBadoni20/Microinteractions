@@ -1,0 +1,109 @@
+body {
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(135deg, #74ebd5, #acb6e5); /* Aqua → Lavender */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.wrapper {
+  text-align: center;
+  color: #333;
+  max-width: 500px;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.context {
+  font-size: 15px;
+  margin-bottom: 20px;
+  color: #444;
+  line-height: 1.6;
+}
+
+.tag-container {
+  width: 420px;
+  background: #ffffff;
+  border: none;
+  padding: 14px;
+  border-radius: 18px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.3s ease;
+}
+
+.tag-container:focus-within {
+  box-shadow: 0 12px 32px rgba(116, 235, 213, 0.35);
+}
+
+#tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  background: linear-gradient(135deg, #ff6a88, #ff99ac);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 3px 8px rgba(255, 106, 136, 0.4);
+}
+
+.tag .remove {
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+#tag-input {
+  border: none;
+  flex: 1;
+  padding: 10px;
+  outline: none;
+  min-width: 120px;
+  font-size: 15px;
+}
+
+#suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  list-style: none;
+  padding: 6px 0;
+  margin-top: 10px;
+  max-height: 180px;
+  overflow-y: auto;
+  display: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+#suggestions li {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+#suggestions li:hover,
+#suggestions li.active {
+  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+  color: #ffffff;
+  border-radius: 6px;
+}

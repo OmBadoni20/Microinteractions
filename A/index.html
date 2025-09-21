@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tag Autocomplete Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>🏷 Tag Autocomplete</h1>
+      <p class="context">
+        Start typing to see suggestions. Press <b>Enter</b> or click to add
+        tags. Use <b>Arrow keys</b> to navigate and <b>×</b> to remove tags.
+      </p>
+
+      <div class="tag-container">
+        <ul id="tags"></ul>
+        <input
+          type="text"
+          id="tag-input"
+          placeholder="Type a tag..."
+          autocomplete="off"
+        />
+        <ul id="suggestions"></ul>
+      </div>
+    </div>
+
+    <!-- connect JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
