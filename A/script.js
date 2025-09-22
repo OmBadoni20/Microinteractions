@@ -2,7 +2,6 @@ const tagInput = document.getElementById("tag-input");
 const tagsList = document.getElementById("tags");
 const suggestionsBox = document.getElementById("suggestions");
 
-// Expanded suggestions
 const suggestions = [
   "JavaScript",
   "HTML",
@@ -42,13 +41,26 @@ const suggestions = [
 ];
 let selectedIndex = -1;
 
+// A dedicated function to handle tag removal with animation.
+function removeTag(tagElement) {
+  // 1. Add the 'removing' class to trigger the CSS transition.
+  tagElement.classList.add("removing");
+
+  // 2. Listen for the transition to end.
+  tagElement.addEventListener("transitionend", () => {
+    // 3. Once the animation is done, remove the element from the DOM.
+    tagElement.remove();
+  });
+}
+
 function createTag(text) {
   const li = document.createElement("li");
   li.classList.add("tag");
   li.innerHTML = `${text} <span class="remove">&times;</span>`;
 
+  // Use the new removeTag function for mouse clicks.
   li.querySelector(".remove").addEventListener("click", () => {
-    li.remove();
+    removeTag(li);
   });
 
   tagsList.appendChild(li);
@@ -89,6 +101,17 @@ tagInput.addEventListener("input", (e) => {
 
 tagInput.addEventListener("keydown", (e) => {
   const items = suggestionsBox.querySelectorAll("li");
+
+  // Handle deleting the last tag with Backspace
+  if (e.key === "Backspace" && tagInput.value === "") {
+    const lastTag = tagsList.lastElementChild;
+    if (lastTag) {
+      // Use the new removeTag function for keyboard deletion.
+      removeTag(lastTag);
+    }
+    return;
+  }
+
   if (!items.length) return;
 
   if (e.key === "ArrowDown") {
